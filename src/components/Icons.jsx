@@ -149,6 +149,14 @@ export function ExternalLinkIcon({ className }) {
   );
 }
 
+export function ChevronDownIcon({ className = "h-4 w-4 text-cyan-300" }) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="m6 9 6 6 6-6" />
+    </StrokeIcon>
+  );
+}
+
 export function GithubIcon({ className = "h-5 w-5" }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import projectsData from "../data/projectsData.js";
 import { isExternalLink, isPlaceholder, resolveHref } from "../utils/placeholders.js";
+import ExpandToggleButton from "./ExpandToggleButton.jsx";
 import { ExternalLinkIcon } from "./Icons.jsx";
 import ScrollReveal from "./ScrollReveal.jsx";
 
@@ -42,25 +43,6 @@ function CheckIcon() {
       className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300"
     >
       <path d="m5 12 4 4L19 6" />
-    </svg>
-  );
-}
-
-function ChevronDownIcon({ rotated = false }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={`h-4 w-4 text-cyan-300 transition-transform duration-300 ${
-        rotated ? "rotate-180" : ""
-      }`}
-    >
-      <path d="m6 9 6 6 6-6" />
     </svg>
   );
 }
@@ -235,28 +217,15 @@ export default function Projects() {
         </div>
 
         {hasMoreProjects && (
-          <div className="mt-10 flex justify-center sm:mt-12">
-            <button
-              type="button"
-              onClick={handleToggleProjects}
-              aria-expanded={showAllProjects}
-              aria-controls="projects-grid"
-              aria-label={
-                showAllProjects
-                  ? "Show fewer projects and scroll to top of projects section"
-                  : `View More Projects (${hiddenCount} more)`
-              }
-              className="group inline-flex min-h-[3.1rem] items-center justify-center gap-2.5 rounded-xl border border-cyan-400/35 bg-white/[0.03] px-6 text-[0.9375rem] font-semibold text-slate-100 backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/60 hover:bg-cyan-400/[0.08] hover:text-white hover:shadow-lg hover:shadow-cyan-950/40 active:translate-y-0"
-            >
-              <span>{showAllProjects ? "Show Less" : "View More Projects"}</span>
-              {!showAllProjects && (
-                <span className="rounded-md border border-cyan-400/30 bg-cyan-400/[0.12] px-2 py-0.5 font-mono text-xs font-medium text-cyan-200">
-                  {hiddenCount} more
-                </span>
-              )}
-              <ChevronDownIcon rotated={showAllProjects} />
-            </button>
-          </div>
+          <ExpandToggleButton
+            expanded={showAllProjects}
+            onToggle={handleToggleProjects}
+            controlsId="projects-grid"
+            moreLabel="View More Projects"
+            hiddenCount={hiddenCount}
+            ariaLabelMore={`View More Projects (${hiddenCount} more)`}
+            ariaLabelLess="Show fewer projects and scroll to top of projects section"
+          />
         )}
       </ScrollReveal>
     </section>

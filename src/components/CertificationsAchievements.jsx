@@ -1,5 +1,7 @@
+import { useRef, useState } from "react";
 import { awardsAndCertificationsData } from "../data/certificationsData.js";
 import { isExternalLink, resolveHref } from "../utils/placeholders.js";
+import ExpandToggleButton from "./ExpandToggleButton.jsx";
 import { AwardIcon, ExternalLinkIcon, TrophyIcon } from "./Icons.jsx";
 import ScrollReveal from "./ScrollReveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
@@ -57,10 +59,37 @@ function AwardCertificationCard({ item, index }) {
   );
 }
 
+const INITIAL_VISIBLE_COUNT = 6;
+
 export default function CertificationsAchievements() {
+  const [showAllCertifications, setShowAllCertifications] = useState(false);
+  const sectionRef = useRef(null);
+
+  const hasMoreCertifications = awardsAndCertificationsData.length > INITIAL_VISIBLE_COUNT;
+  const hiddenCount = Math.max(0, awardsAndCertificationsData.length - INITIAL_VISIBLE_COUNT);
+  const visibleCertifications = showAllCertifications
+    ? awardsAndCertificationsData
+    : awardsAndCertificationsData.slice(0, INITIAL_VISIBLE_COUNT);
+
+  const handleToggleCertifications = () => {
+    if (showAllCertifications) {
+      setShowAllCertifications(false);
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      sectionRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    } else {
+      setShowAllCertifications(true);
+    }
+  };
+
   return (
     <section
       id="certifications"
+      ref={sectionRef}
       aria-labelledby="certifications-title"
       className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-24 lg:py-28"
     >
@@ -71,13 +100,32 @@ export default function CertificationsAchievements() {
           titleId="certifications-title"
         />
 
-        <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
-          {awardsAndCertificationsData.map((item, index) => (
-            <ScrollReveal key={item.id} delay={index * 90} className="min-w-0">
+        <div
+          id="certifications-grid"
+          className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {visibleCertifications.map((item, index) => (
+            <ScrollReveal
+              key={item.id}
+              delay={(index % INITIAL_VISIBLE_COUNT) * 90}
+              className="min-w-0"
+            >
               <AwardCertificationCard item={item} index={index} />
             </ScrollReveal>
           ))}
         </div>
+
+        {hasMoreCertifications && (
+          <ExpandToggleButton
+            expanded={showAllCertifications}
+            onToggle={handleToggleCertifications}
+            controlsId="certifications-grid"
+            moreLabel="View More Certifications"
+            hiddenCount={hiddenCount}
+            ariaLabelMore={`View More Certifications (${hiddenCount} more)`}
+            ariaLabelLess="Show fewer certifications and scroll to top of awards and certifications section"
+          />
+        )}
       </ScrollReveal>
     </section>
   );
