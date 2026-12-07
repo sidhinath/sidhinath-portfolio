@@ -46,10 +46,10 @@ The site includes eight connected sections: Home, About, Technical Skills, Proje
 - **Responsive design** — tested from 320px phones through large desktop screens, with a collapsible mobile navigation menu and no horizontal overflow.
 - **Accessible dark-mode UI** — semantic landmarks, a skip link, visible focus rings, keyboard-friendly navigation, ARIA labels, and `prefers-reduced-motion` support.
 - **Dynamic data arrays** — edit projects, certifications, experience, and education in `src/data/` without touching UI components.
-- **Scroll-reveal animations** — a dependency-free `ScrollReveal` wrapper built on `IntersectionObserver` fades and slides sections, project cards, skill groups, and timeline items into view with staggered delays, one-time triggers, and full `prefers-reduced-motion` support.
+- **Smooth Scroll Reveal Animations** — a dependency-free `ScrollReveal` wrapper built on `IntersectionObserver` fades and slides sections, project cards, skill groups, and timeline items into view with staggered delays, one-time triggers, and full `prefers-reduced-motion` support.
 - **Hero portrait card** — a rounded-square profile photo with a cyan border and subtle name/role overlay, replacing the decorative code card on the right side of the hero.
 - **One-click PDF resume** — preview or download `Sidhinath_Kumar_Resume.pdf` from the `public/` folder.
-- **Web3Forms contact form** — validated Name / Email / Message fields with a "Sending..." state, accessible green success / red error feedback, and automatic field reset after a successful submission, alongside a one-click copy-email button and `mailto:` link.
+- **Functional Contact Form (powered by Web3Forms)** — validated Name / Email / Message fields with a "Sending..." state, accessible green success / red error feedback, and automatic field reset after a successful submission, alongside a one-click copy-email button and `mailto:` link.
 - **SEO-ready** — descriptive title, meta description, Open Graph and Twitter tags, viewport settings, and Person JSON-LD.
 
 ---
@@ -59,6 +59,7 @@ The site includes eight connected sections: Home, About, Technical Skills, Proje
 | Layer | Tools |
 | --- | --- |
 | Frontend | React 18, Tailwind CSS 3 |
+| Contact Form | Web3Forms |
 | Language | JavaScript, HTML, CSS |
 | Backend / Interests | Node.js, REST APIs, Java, MongoDB |
 | Build Tool | Vite |
