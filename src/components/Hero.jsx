@@ -52,7 +52,7 @@ export default function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-6 animate-fade-up font-display text-[2.6rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-[4.4rem]"
+            className="mt-6 animate-fade-up font-display text-[2.6rem] font-bold leading-tight tracking-tight text-white sm:text-6xl lg:text-[4.4rem]"
             style={{ animationDelay: "80ms" }}
           >
             Sidhinath <span className="text-gradient">Kumar</span>

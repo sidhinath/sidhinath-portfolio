@@ -13,7 +13,7 @@ export default {
           "sans-serif",
         ],
         display: [
-          "Sora",
+          "Plus Jakarta Sans",
           "Inter",
           "ui-sans-serif",
           "system-ui",

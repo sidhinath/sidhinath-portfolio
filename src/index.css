@@ -20,6 +20,11 @@
     background-repeat: no-repeat;
   }
 
+  h1,
+  h2 {
+    @apply font-display leading-tight;
+  }
+
   ::selection {
     @apply bg-cyan-400/30 text-white;
   }
