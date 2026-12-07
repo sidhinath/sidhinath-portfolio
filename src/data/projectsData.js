@@ -1,0 +1,55 @@
+// Add, remove, or edit projects here — the Projects UI reads this file automatically.
+// Replace every [bracketed] placeholder with real content before publishing.
+const projectsData = [
+  {
+    id: 1,
+    name: "TrustBreak AI",
+    period: "March 2026 – June 2026",
+    description:
+      "Built a multi-modal scam defense platform (SMS, links, QR codes, screenshots, voice) to detect phishing, smishing, quishing, and deepfake calls with a 0–100 threat score and plain-language explanations.",
+    technologies: ["React", "Node.js", "Groq", "Gemini", "Supabase"],
+    features: [
+      "Designed a centralized AI router with Groq and Gemini fallback chains",
+      "24-hour SHA-256 deduplication cache",
+      "Bilingual (English/Hindi) Senior Safety Mode PWA with voice read-aloud & offline caching",
+      "Chrome Manifest V3 extension deployed on Vercel with a Supabase-backed live community threat feed",
+    ],
+    githubUrl: "https://github.com",
+    liveDemoUrl: "[Add TrustBreak Live Link]",
+  },
+  {
+    id: 2,
+    name: "MacroMatch",
+    period: "September 2026 – November 2026",
+    description:
+      "Built a food-substitute finder that recommends the three nutritionally closest local alternatives for a product in a destination city, respecting diet rules and allergens.",
+    technologies: ["Python", "FastAPI", "Streamlit", "Pandas", "NumPy", "Claude API"],
+    features: [
+      "Nearest-neighbour matching engine using weighted Euclidean distance over min-max normalized macros across 30 products and 14 cities",
+      "FastAPI backend and Streamlit UI with LLM explanations (deterministic fallback)",
+      "Tested with pytest and deployed on Render and Streamlit Cloud",
+    ],
+    githubUrl: "https://github.com",
+    liveDemoUrl: "[Add MacroMatch Live Link]",
+  },
+  {
+    id: 3,
+    name: "[Add Project 3 Name]",
+    description: "[Add Project Description]",
+    technologies: ["React.js", "Node.js", "[Add Tech]"],
+    features: ["[Feature 1]", "[Feature 2]"],
+    githubUrl: "[Add GitHub Repo Link]",
+    liveDemoUrl: "[Add Live Demo Link]",
+  },
+  {
+    id: 4,
+    name: "[Add Project 4 Name]",
+    description: "[Add Project Description]",
+    technologies: ["React.js", "Node.js", "[Add Tech]"],
+    features: ["[Feature 1]", "[Feature 2]"],
+    githubUrl: "[Add GitHub Repo Link]",
+    liveDemoUrl: "[Add Live Demo Link]",
+  },
+];
+
+export default projectsData;

@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-950 font-sans text-slate-200 antialiased;
+    background-image:
+      radial-gradient(52rem 38rem at 88% -6%, rgb(34 211 238 / 0.1), transparent 62%),
+      radial-gradient(46rem 34rem at 0% 8%, rgb(59 130 246 / 0.09), transparent 58%);
+    background-repeat: no-repeat;
+  }
+
+  ::selection {
+    @apply bg-cyan-400/30 text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(34 211 238 / 0.9);
+    outline-offset: 3px;
+    border-radius: 0.4rem;
+  }
+
+  * {
+    scrollbar-color: rgb(51 65 85) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300 sm:text-sm;
+  }
+
+  /* Subtle blueprint-style grid used as a decorative layer. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(148 163 184 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[60] -translate-y-24 rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 opacity-0 transition-all duration-200;
+  }
+
+  .skip-link:focus {
+    @apply translate-y-0 opacity-100;
+  }
+}

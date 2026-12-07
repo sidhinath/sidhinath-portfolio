@@ -1,0 +1,60 @@
+import { awardsAndCertificationsData } from "../data/certificationsData.js";
+import { AwardIcon, TrophyIcon } from "./Icons.jsx";
+import SectionHeader from "./SectionHeader.jsx";
+
+function AwardCertificationCard({ item, index }) {
+  const Icon = item.category === "certification" ? AwardIcon : TrophyIcon;
+
+  return (
+    <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:shadow-xl hover:shadow-cyan-950/30 sm:p-6">
+      <div className="flex items-center justify-between gap-3">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition-colors duration-300 group-hover:border-cyan-400/40 group-hover:text-cyan-200">
+          <Icon />
+        </span>
+
+        <div className="flex items-center gap-2">
+          <span className="rounded-lg border border-cyan-400/25 bg-cyan-400/[0.08] px-2.5 py-1 font-mono text-xs font-medium text-cyan-200">
+            {item.date}
+          </span>
+          <span className="font-mono text-xs text-slate-400">
+            #{String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+      </div>
+
+      <h3 className="mt-5 font-display text-lg font-semibold leading-snug text-white">
+        {item.title}
+      </h3>
+
+      <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-cyan-300">
+        {item.issuer}
+      </p>
+
+      <p className="mt-3 text-sm leading-relaxed text-slate-400">{item.description}</p>
+    </article>
+  );
+}
+
+export default function CertificationsAchievements() {
+  return (
+    <section
+      id="certifications"
+      aria-labelledby="certifications-title"
+      className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-24 lg:py-28"
+    >
+      <div className="section-shell">
+        <SectionHeader
+          eyebrow="04 — Awards & Certifications"
+          title="Awards & Certifications"
+          titleId="certifications-title"
+        />
+
+        <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
+          {awardsAndCertificationsData.map((item, index) => (
+            <AwardCertificationCard key={item.id} item={item} index={index} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
