@@ -48,6 +48,30 @@ const projectsData = [
     githubUrl: "https://github.com/sidhinath/sapphire-iq-1-weather-project.git",
     liveDemoUrl: "https://sapphire-iq-1-weather-project.vercel.app",
   },
+  {
+    id: 4,
+    name: "BolBindaas — Hinglish to English AI Translator",
+    period: "November 2026",
+    description:
+      "A cross-platform web and Android writing workspace that converts casual Hinglish (Roman Hindi) thoughts into polished, natural English across 5 customizable tones while preserving original meaning and emotion.",
+    technologies: [
+      "Python",
+      "JavaScript",
+      "HTML5/CSS3",
+      "Groq API",
+      "Gemini API",
+      "Capacitor",
+      "Web Speech API",
+    ],
+    features: [
+      "Multi-provider AI routing with automatic fallback (Groq -> Gemini -> OpenAI -> OpenRouter) and 5 one-click tone pills (Casual, Professional, Polite, Direct, Empathetic)",
+      "Hindi (hi-IN) voice-to-text input via Web Speech API and English (en-US) text-to-speech playback",
+      "Cross-platform support with a responsive split-pane web app deployed on Render and a native Android APK built via Capacitor",
+      "Backed by 71 automated unit/integration tests across Python and Node.js",
+    ],
+    githubUrl: "https://github.com/sidhinath/Bol_Bindaas_project",
+    liveDemoUrl: "https://bol-bindaas-project.onrender.com",
+  },
 ];
 
 export default projectsData;

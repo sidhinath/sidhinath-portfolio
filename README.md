@@ -75,6 +75,7 @@ The site includes eight connected sections: Home, About, Technical Skills, Proje
 | **TrustBreak AI** | Multi-modal scam defense platform for phishing, smishing, quishing, and deepfake calls. | React, Node.js, Groq, Gemini, Supabase | [GitHub Repository](https://github.com/sidhinath/trust-break-ai.git) · [Live Demo](https://trust-break-ai.vercel.app) |
 | **MacroMatch** | Food-substitute finder that recommends nutritionally similar local alternatives. | Python, FastAPI, Streamlit, Pandas, NumPy, Claude API | [GitHub Repository](https://github.com/sidhinath/Macro_match.git) · [Live Demo](https://macromatchgit-8qnnjnxumw4sjopvkcpttz.streamlit.app/) |
 | **Weather Forecast** | Real-time climate and air quality dashboard with 0–500 US AQI tracking and voice city search. | React, Vite, Material UI, Open-Meteo API, Web Speech API | [GitHub Repository](https://github.com/sidhinath/sapphire-iq-1-weather-project.git) · [Live Demo](https://sapphire-iq-1-weather-project.vercel.app) |
+| **BolBindaas** | Cross-platform Hinglish-to-English AI writing workspace with 5 tones, voice I/O, and Android APK support. | Python, JavaScript, HTML5/CSS3, Groq API, Gemini API, Capacitor, Web Speech API | [GitHub Repository](https://github.com/sidhinath/Bol_Bindaas_project) · [Live Demo](https://bol-bindaas-project.onrender.com) |
 
 ---
 
