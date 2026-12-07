@@ -144,7 +144,7 @@ export default function Hero() {
             className="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-cyan-500/20 via-blue-500/10 to-transparent blur-2xl"
           />
 
-          <figure className="relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-slate-900/70 shadow-2xl shadow-slate-950/60 ring-1 ring-cyan-400/10">
+          <figure className="relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-slate-950 shadow-2xl shadow-slate-950/60 ring-1 ring-cyan-400/10">
             <img
               src="/profile.jpg.jpeg"
               alt="Portrait of Sidhinath Kumar"
@@ -152,14 +152,8 @@ export default function Hero() {
               height={1122}
               loading="eager"
               decoding="async"
-              className="aspect-square w-full object-cover object-center"
+              className="aspect-[5/4] w-full object-contain object-center"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-4 pt-12 sm:p-5 sm:pt-16">
-              <p className="font-display text-lg font-semibold text-white sm:text-xl">
-                Sidhinath Kumar
-              </p>
-              <p className="mt-0.5 text-sm font-medium text-cyan-200">Full Stack Developer</p>
-            </figcaption>
           </figure>
         </div>
       </div>
