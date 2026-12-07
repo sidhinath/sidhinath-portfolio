@@ -34,21 +34,19 @@ const projectsData = [
   },
   {
     id: 3,
-    name: "[Add Project 3 Name]",
-    description: "[Add Project Description]",
-    technologies: ["React.js", "Node.js", "[Add Tech]"],
-    features: ["[Feature 1]", "[Feature 2]"],
-    githubUrl: "[Add GitHub Repo Link]",
-    liveDemoUrl: "[Add Live Demo Link]",
-  },
-  {
-    id: 4,
-    name: "[Add Project 4 Name]",
-    description: "[Add Project Description]",
-    technologies: ["React.js", "Node.js", "[Add Tech]"],
-    features: ["[Feature 1]", "[Feature 2]"],
-    githubUrl: "[Add GitHub Repo Link]",
-    liveDemoUrl: "[Add Live Demo Link]",
+    name: "Weather Forecast — Real-Time Climate & Air Quality Dashboard",
+    period: "December 2026",
+    description:
+      "A fast, responsive Bento glassmorphism weather and air quality dashboard combining Open-Meteo, OpenStreetMap Nominatim, OpenWeatherMap, and the Web Speech API for real-time climate insights and 0–500 US AQI tracking.",
+    technologies: ["React", "Vite", "Material UI", "Open-Meteo API", "Web Speech API"],
+    features: [
+      "Indian-English phonetic spell-correction with Damerau-Levenshtein ranking & Nominatim fallback for regional town resolution",
+      "Hands-free Web Speech API voice city search, one-click GPS geolocation, and manageable localStorage search history",
+      "Live 0–500 US AQI & PM2.5/PM10 meter with color-coded health badges and dynamic weather advisory banners",
+      "Side-by-side city comparison view, 3-hour forecasts, and instant °C/°F unit switching",
+    ],
+    githubUrl: "https://github.com",
+    liveDemoUrl: "https://vercel.app",
   },
 ];
 

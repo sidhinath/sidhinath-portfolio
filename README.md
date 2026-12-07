@@ -74,6 +74,7 @@ The site includes eight connected sections: Home, About, Technical Skills, Proje
 | --- | --- | --- | --- |
 | **TrustBreak AI** | Multi-modal scam defense platform for phishing, smishing, quishing, and deepfake calls. | React, Node.js, Groq, Gemini, Supabase | [GitHub Repository](https://github.com) |
 | **MacroMatch** | Food-substitute finder that recommends nutritionally similar local alternatives. | Python, FastAPI, Streamlit, Pandas, NumPy, Claude API | [GitHub Repository](https://github.com) |
+| **Weather Forecast** | Real-time climate and air quality dashboard with 0–500 US AQI tracking and voice city search. | React, Vite, Material UI, Open-Meteo API, Web Speech API | [GitHub Repository](https://github.com) · [Live Demo](https://vercel.app) |
 
 ---
 
