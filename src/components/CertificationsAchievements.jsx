@@ -1,5 +1,6 @@
 import { awardsAndCertificationsData } from "../data/certificationsData.js";
 import { AwardIcon, TrophyIcon } from "./Icons.jsx";
+import ScrollReveal from "./ScrollReveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
 function AwardCertificationCard({ item, index }) {
@@ -42,7 +43,7 @@ export default function CertificationsAchievements() {
       aria-labelledby="certifications-title"
       className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-24 lg:py-28"
     >
-      <div className="section-shell">
+      <ScrollReveal className="section-shell">
         <SectionHeader
           eyebrow="04 — Awards & Certifications"
           title="Awards & Certifications"
@@ -51,10 +52,12 @@ export default function CertificationsAchievements() {
 
         <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
           {awardsAndCertificationsData.map((item, index) => (
-            <AwardCertificationCard key={item.id} item={item} index={index} />
+            <ScrollReveal key={item.id} delay={index * 90} className="min-w-0">
+              <AwardCertificationCard item={item} index={index} />
+            </ScrollReveal>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

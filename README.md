@@ -46,6 +46,7 @@ The site includes eight connected sections: Home, About, Technical Skills, Proje
 - **Responsive design** — tested from 320px phones through large desktop screens, with a collapsible mobile navigation menu and no horizontal overflow.
 - **Accessible dark-mode UI** — semantic landmarks, a skip link, visible focus rings, keyboard-friendly navigation, ARIA labels, and `prefers-reduced-motion` support.
 - **Dynamic data arrays** — edit projects, certifications, experience, and education in `src/data/` without touching UI components.
+- **Scroll-reveal animations** — a dependency-free `ScrollReveal` wrapper built on `IntersectionObserver` fades and slides sections, project cards, skill groups, and timeline items into view with staggered delays, one-time triggers, and full `prefers-reduced-motion` support.
 - **One-click PDF resume** — preview or download `Sidhinath_Kumar_Resume.pdf` from the `public/` folder.
 - **Contact experience** — one-click copy-email button, `mailto:` link, and a validated Name / Email / Message form.
 - **SEO-ready** — descriptive title, meta description, Open Graph and Twitter tags, viewport settings, and Person JSON-LD.

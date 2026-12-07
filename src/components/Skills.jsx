@@ -1,3 +1,5 @@
+import ScrollReveal from "./ScrollReveal.jsx";
+
 function CodeIcon() {
   return (
     <svg
@@ -182,7 +184,7 @@ export default function Skills() {
       aria-labelledby="skills-title"
       className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-24 lg:py-28"
     >
-      <div className="section-shell">
+      <ScrollReveal className="section-shell">
         <div className="max-w-2xl">
           <p className="eyebrow">
             <span aria-hidden="true" className="h-px w-8 bg-cyan-400/60" />
@@ -202,16 +204,16 @@ export default function Skills() {
         </div>
 
         <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((group) => {
+          {SKILL_GROUPS.map((group, index) => {
             const Icon = group.icon;
 
             return (
-              <article
+              <ScrollReveal
                 key={group.title}
-                className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:shadow-lg hover:shadow-cyan-950/30 sm:p-6 ${
-                  group.wide ? "sm:col-span-2 lg:col-span-3" : ""
-                }`}
+                delay={index * 70}
+                className={`min-w-0 ${group.wide ? "sm:col-span-2 lg:col-span-3" : ""}`}
               >
+                <article className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:shadow-lg hover:shadow-cyan-950/30 sm:p-6">
                 <div
                   className={
                     group.wide
@@ -239,11 +241,12 @@ export default function Skills() {
                     ))}
                   </ul>
                 </div>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

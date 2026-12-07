@@ -1,5 +1,6 @@
 import { educationData } from "../data/educationData.js";
 import { GraduationCapIcon } from "./Icons.jsx";
+import ScrollReveal from "./ScrollReveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
 function EducationCard({ entry }) {
@@ -49,15 +50,17 @@ export default function Education() {
       aria-labelledby="education-title"
       className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-24 lg:py-28"
     >
-      <div className="section-shell">
+      <ScrollReveal className="section-shell">
         <SectionHeader eyebrow="06 — Education" title="Education" titleId="education-title" />
 
         <div className="mt-10 space-y-5 sm:mt-12">
-          {educationData.map((entry) => (
-            <EducationCard key={entry.id} entry={entry} />
+          {educationData.map((entry, index) => (
+            <ScrollReveal key={entry.id} delay={index * 100} className="min-w-0">
+              <EducationCard entry={entry} />
+            </ScrollReveal>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

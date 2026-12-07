@@ -1,6 +1,7 @@
 import projectsData from "../data/projectsData.js";
 import { isExternalLink, isPlaceholder, resolveHref } from "../utils/placeholders.js";
 import { ExternalLinkIcon } from "./Icons.jsx";
+import ScrollReveal from "./ScrollReveal.jsx";
 
 function FolderIcon() {
   return (
@@ -78,7 +79,7 @@ export default function Projects() {
         className="pointer-events-none absolute right-0 top-12 h-72 w-72 rounded-full bg-cyan-500/[0.07] blur-3xl sm:h-96 sm:w-96"
       />
 
-      <div className="section-shell relative">
+      <ScrollReveal className="section-shell relative">
         <div className="max-w-2xl">
           <p className="eyebrow">
             <span aria-hidden="true" className="h-px w-8 bg-cyan-400/60" />
@@ -99,10 +100,8 @@ export default function Projects() {
 
         <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2">
           {projectsData.map((project, index) => (
-            <article
-              key={project.id}
-              className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:shadow-xl hover:shadow-cyan-950/30 sm:p-6"
-            >
+            <ScrollReveal key={project.id} delay={index * 100} className="min-w-0">
+              <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:shadow-xl hover:shadow-cyan-950/30 sm:p-6">
               <div className="flex items-center justify-between gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition-colors duration-300 group-hover:border-cyan-400/40 group-hover:text-cyan-200">
                   <FolderIcon />
@@ -179,10 +178,11 @@ export default function Projects() {
                   variant="primary"
                 />
               </div>
-            </article>
+              </article>
+            </ScrollReveal>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

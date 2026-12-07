@@ -3,11 +3,12 @@ import {
   internshipExperienceData,
 } from "../data/experienceData.js";
 import { BriefcaseIcon } from "./Icons.jsx";
+import ScrollReveal from "./ScrollReveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
-function HackathonTimelineItem({ item }) {
+function HackathonTimelineItem({ item, index }) {
   return (
-    <li className="relative pl-8">
+    <ScrollReveal as="li" delay={index * 100} className="relative pl-8">
       <span
         aria-hidden="true"
         className="absolute left-0 top-1.5 grid h-5 w-5 place-items-center rounded-full border border-cyan-400/50 bg-slate-950"
@@ -26,7 +27,7 @@ function HackathonTimelineItem({ item }) {
         </div>
         <p className="mt-2 text-base leading-relaxed text-slate-300">{item.venue}</p>
       </article>
-    </li>
+    </ScrollReveal>
   );
 }
 
@@ -108,7 +109,7 @@ export default function Experience() {
         className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-blue-500/[0.07] blur-3xl sm:h-96 sm:w-96"
       />
 
-      <div className="section-shell relative">
+      <ScrollReveal className="section-shell relative">
         <SectionHeader eyebrow="05 — Experience" title="Experience" titleId="experience-title" />
 
         <div className="mt-10 grid gap-10 sm:mt-12 lg:grid-cols-2 lg:gap-12">
@@ -117,8 +118,8 @@ export default function Experience() {
               Hackathon Experience
             </h3>
             <ol className="relative mt-5 space-y-5 before:absolute before:bottom-3 before:left-[9px] before:top-3 before:w-px before:bg-white/10">
-              {hackathonExperienceData.map((item) => (
-                <HackathonTimelineItem key={item.id} item={item} />
+              {hackathonExperienceData.map((item, index) => (
+                <HackathonTimelineItem key={item.id} item={item} index={index} />
               ))}
             </ol>
           </div>
@@ -129,16 +130,20 @@ export default function Experience() {
             </h3>
             <div className="mt-5 space-y-5">
               {internshipExperienceData.length > 0 ? (
-                internshipExperienceData.map((item) => (
-                  <InternshipCard key={item.id} item={item} />
+                internshipExperienceData.map((item, index) => (
+                  <ScrollReveal key={item.id} delay={index * 100} className="min-w-0">
+                    <InternshipCard item={item} />
+                  </ScrollReveal>
                 ))
               ) : (
-                <OpenToInternshipsBanner />
+                <ScrollReveal delay={100} className="min-w-0">
+                  <OpenToInternshipsBanner />
+                </ScrollReveal>
               )}
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

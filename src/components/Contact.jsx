@@ -12,6 +12,7 @@ import {
   SendIcon,
 } from "./Icons.jsx";
 import SectionHeader from "./SectionHeader.jsx";
+import ScrollReveal from "./ScrollReveal.jsx";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -99,12 +100,12 @@ export default function Contact() {
         className="pointer-events-none absolute -right-24 bottom-8 h-72 w-72 rounded-full bg-cyan-500/[0.08] blur-3xl sm:h-96 sm:w-96"
       />
 
-      <div className="section-shell relative">
+      <ScrollReveal className="section-shell relative">
         <SectionHeader eyebrow="07 — Contact Me" title="Get in touch." titleId="contact-title" />
 
         <div className="mt-10 grid gap-8 sm:mt-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           {/* Direct contact details & links */}
-          <div className="flex min-w-0 flex-col gap-4">
+          <ScrollReveal className="flex min-w-0 flex-col gap-4">
             <article className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300">
@@ -248,10 +249,12 @@ export default function Contact() {
                 </div>
               </article>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Accessible Contact Form */}
-          <form
+          <ScrollReveal
+            as="form"
+            delay={120}
             onSubmit={handleSubmit}
             noValidate
             aria-label="Contact form"
@@ -371,9 +374,9 @@ export default function Contact() {
                 {statusMessage}
               </p>
             )}
-          </form>
+          </ScrollReveal>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
