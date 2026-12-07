@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import projectsData from "../data/projectsData.js";
 import { isExternalLink, isPlaceholder, resolveHref } from "../utils/placeholders.js";
 import { ExternalLinkIcon } from "./Icons.jsx";
@@ -45,6 +46,25 @@ function CheckIcon() {
   );
 }
 
+function ChevronDownIcon({ rotated = false }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`h-4 w-4 text-cyan-300 transition-transform duration-300 ${
+        rotated ? "rotate-180" : ""
+      }`}
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 function ProjectLink({ href, label, projectName, icon, variant = "secondary" }) {
   const resolvedHref = resolveHref(href, "#projects");
   const external = isExternalLink(resolvedHref);
@@ -67,10 +87,37 @@ function ProjectLink({ href, label, projectName, icon, variant = "secondary" }) 
   );
 }
 
+const INITIAL_VISIBLE_COUNT = 2;
+
 export default function Projects() {
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const sectionRef = useRef(null);
+
+  const hasMoreProjects = projectsData.length > INITIAL_VISIBLE_COUNT;
+  const hiddenCount = Math.max(0, projectsData.length - INITIAL_VISIBLE_COUNT);
+  const visibleProjects = showAllProjects
+    ? projectsData
+    : projectsData.slice(0, INITIAL_VISIBLE_COUNT);
+
+  const handleToggleProjects = () => {
+    if (showAllProjects) {
+      setShowAllProjects(false);
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      sectionRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    } else {
+      setShowAllProjects(true);
+    }
+  };
+
   return (
     <section
       id="projects"
+      ref={sectionRef}
       aria-labelledby="projects-title"
       className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] py-20 sm:py-24 lg:py-28"
     >
@@ -98,9 +145,13 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2">
-          {projectsData.map((project, index) => (
-            <ScrollReveal key={project.id} delay={index * 100} className="min-w-0">
+        <div id="projects-grid" className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2">
+          {visibleProjects.map((project, index) => (
+            <ScrollReveal
+              key={project.id}
+              delay={(index % INITIAL_VISIBLE_COUNT) * 100}
+              className="min-w-0"
+            >
               <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:shadow-xl hover:shadow-cyan-950/30 sm:p-6">
               <div className="flex items-center justify-between gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition-colors duration-300 group-hover:border-cyan-400/40 group-hover:text-cyan-200">
@@ -182,6 +233,31 @@ export default function Projects() {
             </ScrollReveal>
           ))}
         </div>
+
+        {hasMoreProjects && (
+          <div className="mt-10 flex justify-center sm:mt-12">
+            <button
+              type="button"
+              onClick={handleToggleProjects}
+              aria-expanded={showAllProjects}
+              aria-controls="projects-grid"
+              aria-label={
+                showAllProjects
+                  ? "Show fewer projects and scroll to top of projects section"
+                  : `View More Projects (${hiddenCount} more)`
+              }
+              className="group inline-flex min-h-[3.1rem] items-center justify-center gap-2.5 rounded-xl border border-cyan-400/35 bg-white/[0.03] px-6 text-[0.9375rem] font-semibold text-slate-100 backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/60 hover:bg-cyan-400/[0.08] hover:text-white hover:shadow-lg hover:shadow-cyan-950/40 active:translate-y-0"
+            >
+              <span>{showAllProjects ? "Show Less" : "View More Projects"}</span>
+              {!showAllProjects && (
+                <span className="rounded-md border border-cyan-400/30 bg-cyan-400/[0.12] px-2 py-0.5 font-mono text-xs font-medium text-cyan-200">
+                  {hiddenCount} more
+                </span>
+              )}
+              <ChevronDownIcon rotated={showAllProjects} />
+            </button>
+          </div>
+        )}
       </ScrollReveal>
     </section>
   );
