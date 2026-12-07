@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { contactData } from "../data/contactData.js";
+import { DownloadIcon, ExternalLinkIcon } from "./Icons.jsx";
 
 // These anchors are wired up as each section of the portfolio is built.
 const NAV_LINKS = [
@@ -149,9 +151,9 @@ export default function Navbar() {
       {/* Mobile navigation panel */}
       {isOpen && (
         <div id="mobile-menu" className="border-t border-white/[0.06] bg-slate-950/95 backdrop-blur-xl lg:hidden">
-          <nav aria-label="Mobile" className="mx-auto max-w-6xl px-4 py-3 sm:px-8">
+          <nav aria-label="Mobile" className="mx-auto max-w-6xl px-4 py-4 sm:px-8">
             <ul className="flex flex-col gap-1">
-              {NAV_LINKS.map((link, index) => {
+              {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
 
                 return (
@@ -161,21 +163,43 @@ export default function Navbar() {
                       onClick={closeMenu}
                       aria-label={`Navigate to ${link.label} section`}
                       aria-current={isActive ? "page" : undefined}
-                      className={`flex min-h-[3rem] items-center justify-between gap-4 rounded-xl px-3 text-base font-medium transition-colors duration-200 ${
+                      className={`flex min-h-[2.85rem] items-center rounded-xl px-3.5 text-base font-medium transition-colors duration-200 ${
                         isActive
-                          ? "bg-white/[0.06] text-white"
+                          ? "bg-white/[0.07] text-cyan-300"
                           : "text-slate-300 hover:bg-white/[0.04] hover:text-white"
                       }`}
                     >
-                      <span>{link.label}</span>
-                      <span aria-hidden="true" className="font-mono text-xs text-slate-400">
-                        0{index + 1}
-                      </span>
+                      {link.label}
                     </a>
                   </li>
                 );
               })}
             </ul>
+
+            <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-white/[0.06] pt-4 sm:grid-cols-2">
+              <a
+                href={contactData.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                aria-label="Preview Sidhinath Kumar's resume PDF in a new tab"
+                className="inline-flex min-h-[2.9rem] items-center justify-center gap-2 rounded-xl border border-slate-700 bg-white/[0.03] px-4 text-sm font-semibold text-slate-100 transition duration-200 hover:border-cyan-400/50 hover:bg-white/[0.06] hover:text-white"
+              >
+                <ExternalLinkIcon className="h-4 w-4" />
+                <span>Preview Resume</span>
+              </a>
+
+              <a
+                href={contactData.resumeUrl}
+                download={contactData.resumeFilename}
+                onClick={closeMenu}
+                aria-label={`Download ${contactData.resumeFilename}`}
+                className="inline-flex min-h-[2.9rem] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 text-sm font-semibold text-slate-950 shadow-md shadow-cyan-500/15 transition duration-200 hover:brightness-110"
+              >
+                <DownloadIcon className="h-4 w-4" />
+                <span>Download Resume</span>
+              </a>
+            </div>
           </nav>
         </div>
       )}
