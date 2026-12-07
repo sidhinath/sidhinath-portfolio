@@ -1,10 +1,13 @@
 import { awardsAndCertificationsData } from "../data/certificationsData.js";
-import { AwardIcon, TrophyIcon } from "./Icons.jsx";
+import { isExternalLink, resolveHref } from "../utils/placeholders.js";
+import { AwardIcon, ExternalLinkIcon, TrophyIcon } from "./Icons.jsx";
 import ScrollReveal from "./ScrollReveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
 function AwardCertificationCard({ item, index }) {
   const Icon = item.category === "certification" ? AwardIcon : TrophyIcon;
+  const credentialHref = item.credentialUrl ? resolveHref(item.credentialUrl, "#certifications") : null;
+  const credentialExternal = credentialHref ? isExternalLink(credentialHref) : false;
 
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:shadow-xl hover:shadow-cyan-950/30 sm:p-6">
@@ -32,6 +35,24 @@ function AwardCertificationCard({ item, index }) {
       </p>
 
       <p className="mt-3 text-sm leading-relaxed text-slate-400">{item.description}</p>
+
+      {credentialHref && (
+        <div className="mt-auto pt-6">
+          <a
+            href={credentialHref}
+            aria-label={`View certificate — ${item.title}${
+              credentialExternal ? " (opens in a new tab)" : ""
+            }`}
+            {...(credentialExternal
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            className="inline-flex min-h-[2.9rem] w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-white/[0.03] px-4 text-[0.9375rem] font-semibold text-slate-200 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:bg-white/[0.06] hover:text-white active:translate-y-0"
+          >
+            <ExternalLinkIcon className="h-[1.15rem] w-[1.15rem]" />
+            <span>View Certificate</span>
+          </a>
+        </div>
+      )}
     </article>
   );
 }
