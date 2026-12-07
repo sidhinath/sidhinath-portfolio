@@ -20,62 +20,6 @@ function ArrowUpRightIcon() {
   );
 }
 
-function CodeWindow() {
-  return (
-    <div aria-hidden="true" className="min-w-0 break-words p-4 font-mono text-[0.82rem] leading-[1.95] sm:p-6 sm:text-[0.9rem]">
-      <div className="min-w-0 space-y-1">
-        <p>
-          <span className="text-cyan-400">const</span>{" "}
-          <span className="text-sky-300">developer</span>{" "}
-          <span className="text-slate-500">=</span> <span className="text-slate-400">{"{"}</span>
-        </p>
-        <p className="pl-4 sm:pl-5">
-          <span className="text-sky-300">name</span>
-          <span className="text-slate-500">:</span>{" "}
-          <span className="text-amber-300">"Sidhinath Kumar"</span>
-          <span className="text-slate-500">,</span>
-        </p>
-        <p className="pl-4 sm:pl-5">
-          <span className="text-sky-300">role</span>
-          <span className="text-slate-500">:</span>{" "}
-          <span className="text-amber-300">"Full Stack Developer"</span>
-          <span className="text-slate-500">,</span>
-        </p>
-        <p className="pl-4 sm:pl-5">
-          <span className="text-sky-300">education</span>
-          <span className="text-slate-500">:</span>{" "}
-          <span className="text-amber-300">"Computer Science Engineering"</span>
-          <span className="text-slate-500">,</span>
-        </p>
-        <p className="pl-4 sm:pl-5">
-          <span className="text-sky-300">stack</span>
-          <span className="text-slate-500">:</span> <span className="text-slate-400">[</span>
-          <span className="text-amber-300">"React"</span>
-          <span className="text-slate-500">, </span>
-          <span className="text-amber-300">"Node.js"</span>
-          <span className="text-slate-500">, </span>
-          <span className="text-amber-300">"Java"</span>
-          <span className="text-slate-500">, </span>
-          <span className="text-amber-300">"MongoDB"</span>
-          <span className="text-slate-400">]</span>
-          <span className="text-slate-500">,</span>
-        </p>
-        <p className="pl-4 sm:pl-5">
-          <span className="text-sky-300">focus</span>
-          <span className="text-slate-500">:</span>{" "}
-          <span className="text-amber-300">"Scalable, user-friendly apps"</span>
-          <span className="text-slate-500">,</span>
-        </p>
-        <p>
-          <span className="text-slate-400">{"}"}</span>
-          <span className="text-slate-500">;</span>
-        </p>
-        <p className="pt-2 text-slate-500">// always learning, always building</p>
-      </div>
-    </div>
-  );
-}
-
 export default function Hero() {
   const linkedinHref = resolveHref(contactData.linkedinUrl, "#contact");
   const linkedinExternal = isExternalLink(linkedinHref);
@@ -190,10 +134,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Code card visual (decorative) */}
+        {/* Portrait card */}
         <div
-          aria-hidden="true"
-          className="relative min-w-0 animate-fade-up lg:pl-2"
+          className="relative mx-auto w-full min-w-0 max-w-sm animate-fade-up sm:max-w-md lg:max-w-none lg:pl-2"
           style={{ animationDelay: "220ms" }}
         >
           <div
@@ -201,21 +144,23 @@ export default function Hero() {
             className="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-cyan-500/20 via-blue-500/10 to-transparent blur-2xl"
           />
 
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 shadow-2xl shadow-slate-950/60 backdrop-blur">
-            <div className="flex items-center gap-2 border-b border-white/[0.06] bg-slate-950/50 px-4 py-3 sm:px-5">
-              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
-              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-              <span className="ml-2 truncate font-mono text-xs text-slate-400">sidhinath.js</span>
-              <span className="ml-auto hidden font-mono text-xs uppercase tracking-[0.2em] text-slate-400 sm:block">
-                portfolio
-              </span>
-            </div>
-
-            <CodeWindow />
-
-            <div className="h-1 w-full bg-gradient-to-r from-cyan-400/70 via-blue-500/70 to-transparent" />
-          </div>
+          <figure className="relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-slate-900/70 shadow-2xl shadow-slate-950/60 ring-1 ring-cyan-400/10">
+            <img
+              src="/profile.jpg.jpeg"
+              alt="Portrait of Sidhinath Kumar"
+              width={1402}
+              height={1122}
+              loading="eager"
+              decoding="async"
+              className="aspect-square w-full object-cover object-center"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-4 pt-12 sm:p-5 sm:pt-16">
+              <p className="font-display text-lg font-semibold text-white sm:text-xl">
+                Sidhinath Kumar
+              </p>
+              <p className="mt-0.5 text-sm font-medium text-cyan-200">Full Stack Developer</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
