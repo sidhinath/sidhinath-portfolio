@@ -15,5 +15,19 @@ export const hackathonExperienceData = [
   },
 ];
 
-// Add internship entries here when available; when empty, the UI shows the Open to Internships banner.
-export const internshipExperienceData = [];
+// Add internship entries here. Current roles can set `isCurrent` to show a live badge.
+export const internshipExperienceData = [
+  {
+    id: 1,
+    role: "Frontend Development Intern",
+    company: "Sapphire IQ",
+    employmentType: "Internship",
+    duration: "Dec 2026 – Present",
+    location: "Noida, Uttar Pradesh, India (Remote)",
+    isCurrent: true,
+    responsibilities: [
+      "Developing responsive, user-friendly frontend interfaces and web applications using React.js, JavaScript, and modern CSS frameworks.",
+      "Collaborating remotely on real-world UI components, API integrations, and performance optimization.",
+    ],
+  },
+];

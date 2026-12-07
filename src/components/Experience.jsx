@@ -35,19 +35,36 @@ function InternshipCard({ item }) {
   const fields = [
     { label: "Role", value: item.role },
     { label: "Company", value: item.company },
+    ...(item.employmentType
+      ? [{ label: "Employment Type", value: item.employmentType }]
+      : []),
     { label: "Duration", value: item.duration },
-    { label: "Responsibilities", value: item.responsibilities },
+    ...(item.location ? [{ label: "Location", value: item.location }] : []),
+    ...(item.responsibilities
+      ? [{ label: "Responsibilities", value: item.responsibilities }]
+      : []),
   ];
 
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] sm:p-6">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300">
           <BriefcaseIcon />
         </span>
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-400">
-          Internship
-        </span>
+
+        {item.isCurrent ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/[0.08] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-emerald-300 shadow-[0_0_14px_rgba(52,211,153,0.22)]">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_7px_2px_rgba(52,211,153,0.65)]"
+            />
+            Present
+          </span>
+        ) : (
+          <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-400">
+            Internship
+          </span>
+        )}
       </div>
 
       <dl className="mt-5 space-y-3.5 text-sm">
@@ -59,7 +76,28 @@ function InternshipCard({ item }) {
             <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
               {field.label}
             </dt>
-            <dd className="mt-1 text-base leading-relaxed text-slate-200">{field.value}</dd>
+            {Array.isArray(field.value) ? (
+              <dd className="mt-1.5">
+                <ul className="space-y-1.5">
+                  {field.value.map((entry) => (
+                    <li
+                      key={entry}
+                      className="flex items-start gap-2 text-[0.9375rem] leading-relaxed text-slate-200"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/80"
+                      />
+                      <span>{entry}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            ) : (
+              <dd className="mt-1 text-base leading-relaxed text-slate-200">
+                {field.value}
+              </dd>
+            )}
           </div>
         ))}
       </dl>
