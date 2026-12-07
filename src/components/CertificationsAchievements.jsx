@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { awardsAndCertificationsData } from "../data/certificationsData.js";
 import { isExternalLink, resolveHref } from "../utils/placeholders.js";
 import ExpandToggleButton from "./ExpandToggleButton.jsx";
@@ -59,17 +59,30 @@ function AwardCertificationCard({ item, index }) {
   );
 }
 
-const INITIAL_VISIBLE_COUNT = 6;
+const MOBILE_BREAKPOINT = 768;
+
+const getInitialLimit = () =>
+  typeof window !== "undefined" && window.innerWidth < MOBILE_BREAKPOINT ? 3 : 6;
 
 export default function CertificationsAchievements() {
   const [showAllCertifications, setShowAllCertifications] = useState(false);
+  const [initialLimit, setInitialLimit] = useState(getInitialLimit);
   const sectionRef = useRef(null);
 
-  const hasMoreCertifications = awardsAndCertificationsData.length > INITIAL_VISIBLE_COUNT;
-  const hiddenCount = Math.max(0, awardsAndCertificationsData.length - INITIAL_VISIBLE_COUNT);
+  useEffect(() => {
+    const handleResize = () => {
+      setInitialLimit(getInitialLimit());
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const hasMoreCertifications = awardsAndCertificationsData.length > initialLimit;
+  const hiddenCount = Math.max(0, awardsAndCertificationsData.length - initialLimit);
   const visibleCertifications = showAllCertifications
     ? awardsAndCertificationsData
-    : awardsAndCertificationsData.slice(0, INITIAL_VISIBLE_COUNT);
+    : awardsAndCertificationsData.slice(0, initialLimit);
 
   const handleToggleCertifications = () => {
     if (showAllCertifications) {
@@ -107,7 +120,7 @@ export default function CertificationsAchievements() {
           {visibleCertifications.map((item, index) => (
             <ScrollReveal
               key={item.id}
-              delay={(index % INITIAL_VISIBLE_COUNT) * 90}
+              delay={(index % initialLimit) * 90}
               className="min-w-0"
             >
               <AwardCertificationCard item={item} index={index} />
