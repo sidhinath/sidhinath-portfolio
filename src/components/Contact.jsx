@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { contactData } from "../data/contactData.js";
-import { isExternalLink, isPlaceholder, resolveHref } from "../utils/placeholders.js";
+import { isExternalLink, resolveHref } from "../utils/placeholders.js";
 import {
   CheckIcon,
   CopyIcon,
@@ -86,10 +86,7 @@ export default function Contact() {
   const githubDisplay = contactData.githubUrl.replace(/^https?:\/\//i, "");
   const linkedinHref = resolveHref(contactData.linkedinUrl, "#contact");
   const linkedinExternal = isExternalLink(linkedinHref);
-  const linkedinPlaceholder = isPlaceholder(contactData.linkedinUrl);
-  const linkedinDisplay = linkedinPlaceholder
-    ? contactData.linkedinUrl
-    : contactData.linkedinUrl.replace(/^https?:\/\//i, "");
+  const linkedinDisplay = contactData.linkedinUrl;
 
   return (
     <section
@@ -189,16 +186,12 @@ export default function Contact() {
               <a
                 href={linkedinHref}
                 aria-label={
-                  linkedinPlaceholder
-                    ? "LinkedIn profile (placeholder link)"
-                    : "LinkedIn profile (opens in a new tab)"
+                  linkedinExternal
+                    ? "LinkedIn profile (opens in a new tab)"
+                    : "LinkedIn profile"
                 }
                 {...(linkedinExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`group flex min-w-0 items-center justify-between gap-4 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5 ${
-                  linkedinPlaceholder
-                    ? "border border-dashed border-cyan-400/35 bg-cyan-400/[0.03] hover:border-cyan-400/55"
-                    : "border border-white/10 bg-white/[0.03] hover:border-cyan-400/40 hover:bg-white/[0.05]"
-                }`}
+                className="group flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-white/[0.05]"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-slate-900 text-cyan-300 transition-colors group-hover:border-cyan-400/40 group-hover:text-cyan-200">
@@ -208,11 +201,7 @@ export default function Contact() {
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
                       LinkedIn
                     </p>
-                    <p
-                      className={`mt-0.5 truncate text-base font-medium ${
-                        linkedinPlaceholder ? "text-cyan-200" : "text-white"
-                      }`}
-                    >
+                    <p className="mt-0.5 break-all text-base font-medium text-white">
                       {linkedinDisplay}
                     </p>
                   </div>
