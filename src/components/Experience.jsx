@@ -167,17 +167,15 @@ export default function Experience() {
               Internship Experience
             </h3>
             <div className="mt-5 space-y-5">
-              {internshipExperienceData.length > 0 ? (
-                internshipExperienceData.map((item, index) => (
-                  <ScrollReveal key={item.id} delay={index * 100} className="min-w-0">
-                    <InternshipCard item={item} />
-                  </ScrollReveal>
-                ))
-              ) : (
-                <ScrollReveal delay={100} className="min-w-0">
-                  <OpenToInternshipsBanner />
+              {internshipExperienceData.map((item, index) => (
+                <ScrollReveal key={item.id} delay={index * 100} className="min-w-0">
+                  <InternshipCard item={item} />
                 </ScrollReveal>
-              )}
+              ))}
+
+              <ScrollReveal delay={internshipExperienceData.length * 100} className="min-w-0">
+                <OpenToInternshipsBanner />
+              </ScrollReveal>
             </div>
           </div>
         </div>
