@@ -13,6 +13,12 @@ export const hackathonExperienceData = [
     venue: "Smart India Hackathon (SIH) – KCC Institute of Technology and Management",
     date: "2026",
   },
+  {
+    id: 3,
+    role: "Hackathon Finalist / Participant – Team AEVION",
+    venue: "Build With Bharat 4.0 – National-Level Hackathon (Offline Round)",
+    date: "October 2026",
+  },
 ];
 
 // Add internship entries here. Current roles can set `isCurrent` to show a live badge.
