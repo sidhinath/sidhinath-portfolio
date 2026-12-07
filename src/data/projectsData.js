@@ -14,8 +14,8 @@ const projectsData = [
       "Bilingual (English/Hindi) Senior Safety Mode PWA with voice read-aloud & offline caching",
       "Chrome Manifest V3 extension deployed on Vercel with a Supabase-backed live community threat feed",
     ],
-    githubUrl: "https://github.com",
-    liveDemoUrl: "[Add TrustBreak Live Link]",
+    githubUrl: "https://github.com/sidhinath/trust-break-ai.git",
+    liveDemoUrl: "https://trust-break-ai.vercel.app",
   },
   {
     id: 2,
@@ -29,8 +29,8 @@ const projectsData = [
       "FastAPI backend and Streamlit UI with LLM explanations (deterministic fallback)",
       "Tested with pytest and deployed on Render and Streamlit Cloud",
     ],
-    githubUrl: "https://github.com",
-    liveDemoUrl: "[Add MacroMatch Live Link]",
+    githubUrl: "https://github.com/sidhinath/Macro_match.git",
+    liveDemoUrl: "https://macromatchgit-8qnnjnxumw4sjopvkcpttz.streamlit.app/",
   },
   {
     id: 3,
@@ -45,8 +45,8 @@ const projectsData = [
       "Live 0–500 US AQI & PM2.5/PM10 meter with color-coded health badges and dynamic weather advisory banners",
       "Side-by-side city comparison view, 3-hour forecasts, and instant °C/°F unit switching",
     ],
-    githubUrl: "https://github.com",
-    liveDemoUrl: "https://vercel.app",
+    githubUrl: "https://github.com/sidhinath/sapphire-iq-1-weather-project.git",
+    liveDemoUrl: "https://sapphire-iq-1-weather-project.vercel.app",
   },
 ];
 
