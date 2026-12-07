@@ -15,6 +15,10 @@ import SectionHeader from "./SectionHeader.jsx";
 import ScrollReveal from "./ScrollReveal.jsx";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "601c9ca0-b044-470a-ab08-1ee0162d9a5d";
+const SEND_ERROR_MESSAGE =
+  "Sorry, your message could not be sent. Please try again or email me directly.";
 
 const INITIAL_FORM = {
   name: "",
@@ -22,11 +26,15 @@ const INITIAL_FORM = {
   message: "",
 };
 
+const INITIAL_FORM_STATUS = { type: "", message: "" };
+
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
   const [formValues, setFormValues] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  const [statusMessage, setStatusMessage] = useState("");
+  const [formStatus, setFormStatus] = useState(INITIAL_FORM_STATUS);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (!copied) return undefined;
@@ -34,12 +42,19 @@ export default function Contact() {
     return () => window.clearTimeout(timer);
   }, [copied]);
 
+  useEffect(() => {
+    if (!copyStatus) return undefined;
+    const timer = window.setTimeout(() => setCopyStatus(""), 6000);
+    return () => window.clearTimeout(timer);
+  }, [copyStatus]);
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(contactData.email);
       setCopied(true);
+      setCopyStatus("");
     } catch {
-      setStatusMessage(`Email address: ${contactData.email}`);
+      setCopyStatus(`Email address: ${contactData.email}`);
     }
   };
 
@@ -49,10 +64,15 @@ export default function Contact() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
+    if (formStatus.message) {
+      setFormStatus(INITIAL_FORM_STATUS);
+    }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+
+    if (isSubmitting) return;
 
     const trimmedName = formValues.name.trim();
     const trimmedEmail = formValues.email.trim();
@@ -67,21 +87,50 @@ export default function Contact() {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      setStatusMessage("");
+      setFormStatus(INITIAL_FORM_STATUS);
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio Contact from ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
-    );
-
-    window.location.href = `mailto:${contactData.email}?subject=${subject}&body=${body}`;
+    setIsSubmitting(true);
+    setFormStatus(INITIAL_FORM_STATUS);
     setErrors({});
-    setFormValues(INITIAL_FORM);
-    setStatusMessage(
-      `Opening your email client to message ${contactData.email}. You can also copy the email address directly.`
-    );
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          subject: `New Portfolio Message from ${trimmedName}`,
+        }),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.success) {
+        throw new Error(SEND_ERROR_MESSAGE);
+      }
+
+      setFormValues(INITIAL_FORM);
+      setErrors({});
+      setFormStatus({
+        type: "success",
+        message: "Message sent successfully! I will get back to you soon.",
+      });
+    } catch {
+      setFormStatus({
+        type: "error",
+        message: SEND_ERROR_MESSAGE,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const githubDisplay = contactData.githubUrl.replace(/^https?:\/\//i, "");
@@ -158,6 +207,16 @@ export default function Contact() {
                   <span>Send Email</span>
                 </a>
               </div>
+
+              {copyStatus && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="mt-3 break-all rounded-xl border border-cyan-400/25 bg-cyan-400/[0.08] px-4 py-3 text-sm text-cyan-200"
+                >
+                  {copyStatus}
+                </p>
+              )}
             </article>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -258,6 +317,7 @@ export default function Contact() {
             onSubmit={handleSubmit}
             noValidate
             aria-label="Contact form"
+            aria-busy={isSubmitting}
             className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7"
           >
             <h3 className="font-display text-xl font-semibold text-white">Send a Message</h3>
@@ -357,21 +417,38 @@ export default function Contact() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="submit"
-                aria-label="Send message via email client"
-                className="inline-flex min-h-[3.1rem] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 text-base font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/30 active:translate-y-0 sm:w-auto"
+                disabled={isSubmitting}
+                aria-label={isSubmitting ? "Sending your message" : "Send message"}
+                className="inline-flex min-h-[3.1rem] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 text-base font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/30 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none disabled:hover:translate-y-0 sm:w-auto"
               >
-                <SendIcon className="h-4 w-4" />
-                <span>Send Message</span>
+                {isSubmitting ? (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="h-4 w-4 animate-spin rounded-full border-2 border-slate-950/30 border-t-slate-950 motion-reduce:animate-none"
+                    />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <SendIcon className="h-4 w-4" />
+                    <span>Send Message</span>
+                  </>
+                )}
               </button>
             </div>
 
-            {statusMessage && (
+            {formStatus.message && (
               <p
-                role="status"
-                aria-live="polite"
-                className="mt-4 rounded-xl border border-cyan-400/25 bg-cyan-400/[0.08] px-4 py-3 text-sm text-cyan-200"
+                role={formStatus.type === "error" ? "alert" : "status"}
+                aria-live={formStatus.type === "error" ? "assertive" : "polite"}
+                className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
+                  formStatus.type === "error"
+                    ? "border-rose-400/30 bg-rose-400/[0.08] text-rose-300"
+                    : "border-emerald-400/30 bg-emerald-400/[0.08] text-emerald-300"
+                }`}
               >
-                {statusMessage}
+                {formStatus.message}
               </p>
             )}
           </ScrollReveal>

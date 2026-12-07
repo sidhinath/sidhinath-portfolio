@@ -48,7 +48,7 @@ The site includes eight connected sections: Home, About, Technical Skills, Proje
 - **Dynamic data arrays** — edit projects, certifications, experience, and education in `src/data/` without touching UI components.
 - **Scroll-reveal animations** — a dependency-free `ScrollReveal` wrapper built on `IntersectionObserver` fades and slides sections, project cards, skill groups, and timeline items into view with staggered delays, one-time triggers, and full `prefers-reduced-motion` support.
 - **One-click PDF resume** — preview or download `Sidhinath_Kumar_Resume.pdf` from the `public/` folder.
-- **Contact experience** — one-click copy-email button, `mailto:` link, and a validated Name / Email / Message form.
+- **Web3Forms contact form** — validated Name / Email / Message fields with a "Sending..." state, accessible green success / red error feedback, and automatic field reset after a successful submission, alongside a one-click copy-email button and `mailto:` link.
 - **SEO-ready** — descriptive title, meta description, Open Graph and Twitter tags, viewport settings, and Person JSON-LD.
 
 ---
@@ -132,6 +132,8 @@ All editable content lives in `src/data/`:
 | `experienceData.js` | Hackathon and internship experience |
 | `educationData.js` | Degrees, colleges, and timelines |
 | `contactData.js` | Email, GitHub, LinkedIn, and resume links |
+
+The contact form submits to Web3Forms using the access key defined in `src/components/Contact.jsx`. Update `WEB3FORMS_ACCESS_KEY` there if the destination email changes.
 
 ---
 
