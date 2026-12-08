@@ -52,6 +52,7 @@ const projectsData = [
     id: 4,
     name: "BolBindaas – Hinglish to English AI Translator",
     period: "November 2026",
+    image: "/bol-bindas-image.png",
     description:
       "Turns casual Hinglish into clear, natural English in one click. Works on web and Android with multiple tones.",
     technologies: [
