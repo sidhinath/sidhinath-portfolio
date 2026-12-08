@@ -162,10 +162,10 @@ export default function Hero({ isReady = true }) {
 
           <figure className="relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-slate-950 shadow-2xl shadow-slate-950/60 ring-1 ring-cyan-400/10">
             <img
-              src="/profile2.jpg"
+              src="/profile3.jpeg"
               alt="Portrait of Sidhinath Kumar"
-              width={1119}
-              height={896}
+              width={1402}
+              height={1122}
               loading="eager"
               decoding="async"
               className="aspect-[5/4] w-full object-cover object-top"
