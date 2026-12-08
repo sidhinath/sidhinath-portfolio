@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: "Contact", id: "contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ isReady = true }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
@@ -62,7 +62,12 @@ export default function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-slate-950/80 backdrop-blur-xl">
+    <header
+      className={`sticky top-0 z-50 border-b border-white/[0.06] bg-slate-950/80 backdrop-blur-xl transition-all duration-700 ease-out motion-reduce:transition-none ${
+        isReady ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0"
+      }`}
+      style={{ transitionDelay: isReady ? "100ms" : "0ms" }}
+    >
       <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         {/* Brand */}
         <a
