@@ -1,4 +1,5 @@
 import ScrollReveal from "./ScrollReveal.jsx";
+import TiltCard from "./TiltCard.jsx";
 
 function CodeIcon() {
   return (
@@ -188,7 +189,7 @@ export default function Skills() {
         <div className="max-w-2xl">
           <p className="eyebrow">
             <span aria-hidden="true" className="h-px w-8 bg-cyan-400/60" />
-            02 — Technical Skills
+            02 – Technical Skills
           </p>
 
           <h2
@@ -213,35 +214,40 @@ export default function Skills() {
                 delay={index * 70}
                 className={`min-w-0 ${group.wide ? "sm:col-span-2 lg:col-span-3" : ""}`}
               >
-                <article className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:shadow-lg hover:shadow-cyan-950/30 sm:p-6">
-                <div
-                  className={
-                    group.wide
-                      ? "flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
-                      : ""
-                  }
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-slate-900 text-cyan-300 transition-colors duration-300 group-hover:border-cyan-400/40 group-hover:text-cyan-200">
-                      <Icon />
-                    </span>
-                    <h3 className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">
-                      {group.title}
-                    </h3>
-                  </div>
+                <TiltCard className="h-full">
+                  <article
+                    className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 p-5 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur-md transition-all duration-300 hover:border-cyan-400/40 hover:bg-slate-900/90 hover:shadow-[0_20px_45px_-20px_rgba(34,211,238,0.22)] sm:p-6"
+                    style={{ transformStyle: "preserve-3d" }}
+                  >
+                    <div
+                      className={
+                        group.wide
+                          ? "flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
+                          : ""
+                      }
+                    >
+                      <div className="flex min-w-0 items-center gap-3" style={{ transform: "translateZ(20px)" }}>
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-slate-950/70 text-cyan-300 transition-colors duration-300 group-hover:border-cyan-400/40 group-hover:text-cyan-200">
+                          <Icon />
+                        </span>
+                        <h3 className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">
+                          {group.title}
+                        </h3>
+                      </div>
 
-                  <ul className={`flex flex-wrap gap-2 ${group.wide ? "" : "mt-5"}`}>
-                    {group.skills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="rounded-lg border border-slate-700/80 bg-slate-900/60 px-3 py-1.5 text-[0.8125rem] font-medium text-slate-200 transition-colors duration-200 group-hover:border-slate-600"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                </article>
+                      <ul className={`flex flex-wrap gap-2 ${group.wide ? "" : "mt-5"}`} style={{ transform: "translateZ(14px)" }}>
+                        {group.skills.map((skill) => (
+                          <li
+                            key={skill}
+                            className="rounded-lg border border-slate-700/80 bg-slate-950/60 px-3 py-1.5 text-sm font-medium text-slate-200 transition-colors duration-200 group-hover:border-slate-600"
+                          >
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </TiltCard>
               </ScrollReveal>
             );
           })}

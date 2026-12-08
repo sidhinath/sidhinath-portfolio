@@ -4,6 +4,7 @@ import { isExternalLink, isPlaceholder, resolveHref } from "../utils/placeholder
 import ExpandToggleButton from "./ExpandToggleButton.jsx";
 import { ExternalLinkIcon } from "./Icons.jsx";
 import ScrollReveal from "./ScrollReveal.jsx";
+import TiltCard from "./TiltCard.jsx";
 
 function FolderIcon() {
   return (
@@ -54,18 +55,82 @@ function ProjectLink({ href, label, projectName, icon, variant = "secondary" }) 
   const styles =
     variant === "primary"
       ? "bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-md shadow-cyan-500/15 hover:shadow-lg hover:shadow-cyan-500/25 hover:brightness-110"
-      : "border border-slate-700 bg-white/[0.03] text-slate-200 hover:border-cyan-400/50 hover:bg-white/[0.06] hover:text-white";
+      : "border border-slate-700/80 bg-white/[0.04] text-slate-200 hover:border-cyan-400/50 hover:bg-white/[0.08] hover:text-white";
 
   return (
     <a
       href={resolvedHref}
-      aria-label={`${label} — ${projectName}`}
+      aria-label={`${label} – ${projectName}`}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`inline-flex min-h-[2.9rem] items-center justify-center gap-2 rounded-xl px-4 text-[0.9375rem] font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 ${styles}`}
+      className={`inline-flex min-h-[2.9rem] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:text-base ${styles}`}
+      style={{ transform: "translateZ(20px)" }}
     >
       {icon}
       <span>{label}</span>
     </a>
+  );
+}
+
+function ProjectThumbnail({ project }) {
+  const initials = project.name
+    .split(/[\s–-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+
+  return (
+    <div
+      className="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-slate-950/70"
+      style={{ transform: "translateZ(20px)" }}
+    >
+      <div className="relative aspect-[16/9] w-full">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`${project.name} preview`}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div className="absolute inset-0 flex h-full w-full flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/70 p-4 sm:p-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-70"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 1px 1px, rgba(148,163,184,0.16) 1px, transparent 0)",
+                backgroundSize: "18px 18px",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-cyan-400/15 blur-2xl"
+            />
+            <div className="relative flex items-start justify-between gap-3">
+              <span className="inline-flex rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-mono text-xs font-medium text-cyan-200">
+                Featured Build
+              </span>
+              <span className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 font-display text-sm font-semibold text-white">
+                {initials || "PR"}
+              </span>
+            </div>
+            <div className="relative">
+              <p className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">
+                {project.name}
+              </p>
+              <p className="mt-1 text-sm text-slate-400">
+                {project.technologies?.slice(0, 3).join(" • ")}
+              </p>
+            </div>
+          </div>
+        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"
+        />
+      </div>
+    </div>
   );
 }
 
@@ -112,7 +177,7 @@ export default function Projects() {
         <div className="max-w-2xl">
           <p className="eyebrow">
             <span aria-hidden="true" className="h-px w-8 bg-cyan-400/60" />
-            03 — Projects
+            03 – Projects
           </p>
 
           <h2
@@ -134,84 +199,97 @@ export default function Projects() {
               delay={(index % INITIAL_VISIBLE_COUNT) * 100}
               className="min-w-0"
             >
-              <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:shadow-xl hover:shadow-cyan-950/30 sm:p-6">
-              <div className="flex items-center justify-between gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition-colors duration-300 group-hover:border-cyan-400/40 group-hover:text-cyan-200">
-                  <FolderIcon />
-                </span>
-                <div className="flex flex-wrap items-center justify-end gap-2">
-                  {project.period && (
-                    <span className="rounded-lg border border-cyan-400/25 bg-cyan-400/[0.08] px-2.5 py-1 font-mono text-xs font-medium text-cyan-200">
-                      {project.period}
+              <TiltCard className="h-full">
+                <article
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 p-5 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur-md transition-all duration-300 hover:border-cyan-400/40 hover:bg-slate-900/90 hover:shadow-[0_20px_45px_-20px_rgba(34,211,238,0.28)] sm:p-6"
+                  style={{ transformStyle: "preserve-3d" }}
+                >
+                  <ProjectThumbnail project={project} />
+
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition-colors duration-300 group-hover:border-cyan-400/40 group-hover:text-cyan-200"
+                      style={{ transform: "translateZ(16px)" }}
+                    >
+                      <FolderIcon />
                     </span>
-                  )}
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-400">
-                    Project 0{index + 1}
-                  </span>
-                </div>
-              </div>
+                    <div className="flex flex-wrap items-center justify-end gap-2" style={{ transform: "translateZ(12px)" }}>
+                      {project.period && (
+                        <span className="rounded-lg border border-cyan-400/25 bg-cyan-400/[0.08] px-2.5 py-1 font-mono text-xs font-medium text-cyan-200">
+                          {project.period}
+                        </span>
+                      )}
+                      <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-400">
+                        Project 0{index + 1}
+                      </span>
+                    </div>
+                  </div>
 
-              <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
-                {project.name}
-              </h3>
+                  <h3
+                    className="mt-5 font-display text-xl font-semibold leading-snug text-white sm:text-2xl"
+                    style={{ transform: "translateZ(20px)" }}
+                  >
+                    {project.name}
+                  </h3>
 
-              <p className="mt-2.5 text-base leading-relaxed text-slate-400">
-                {project.description}
-              </p>
+                  <p className="mt-2.5 text-base leading-relaxed text-slate-300">
+                    {project.description}
+                  </p>
 
-              <div className="mt-5">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                  Technologies Used
-                </h4>
-                <ul className="mt-2.5 flex flex-wrap gap-2">
-                  {project.technologies.map((tech) => (
-                    <li
-                      key={tech}
-                      className={`rounded-lg px-3 py-1.5 text-[0.8125rem] font-medium ${
-                        isPlaceholder(tech)
-                          ? "border border-dashed border-cyan-400/40 bg-cyan-400/[0.04] text-cyan-200"
-                          : "border border-slate-700/80 bg-slate-900/60 text-slate-200"
-                      }`}
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  <div className="mt-5">
+                    <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+                      Technologies Used
+                    </h4>
+                    <ul className="mt-2.5 flex flex-wrap gap-2">
+                      {project.technologies.map((tech) => (
+                        <li
+                          key={tech}
+                          className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
+                            isPlaceholder(tech)
+                              ? "border border-dashed border-cyan-400/40 bg-cyan-400/[0.04] text-cyan-200"
+                              : "border border-slate-700/80 bg-slate-950/60 text-slate-200"
+                          }`}
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div className="mt-5">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                  Key Features
-                </h4>
-                <ul className="mt-2.5 space-y-2">
-                  {project.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-slate-300"
-                    >
-                      <CheckIcon />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  <div className="mt-5">
+                    <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+                      Key Features
+                    </h4>
+                    <ul className="mt-2.5 space-y-2">
+                      {project.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300 sm:text-base"
+                        >
+                          <CheckIcon />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
-                <ProjectLink
-                  href={project.githubUrl}
-                  label="GitHub Repository"
-                  projectName={project.name}
-                  icon={<GithubIcon />}
-                />
-                <ProjectLink
-                  href={project.liveDemoUrl}
-                  label="Live Demo"
-                  projectName={project.name}
-                  icon={<ExternalLinkIcon />}
-                  variant="primary"
-                />
-              </div>
-              </article>
+                  <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
+                    <ProjectLink
+                      href={project.githubUrl}
+                      label="GitHub Repository"
+                      projectName={project.name}
+                      icon={<GithubIcon />}
+                    />
+                    <ProjectLink
+                      href={project.liveDemoUrl}
+                      label="Live Demo"
+                      projectName={project.name}
+                      icon={<ExternalLinkIcon />}
+                      variant="primary"
+                    />
+                  </div>
+                </article>
+              </TiltCard>
             </ScrollReveal>
           ))}
         </div>
