@@ -8,10 +8,13 @@ import Experience from "./components/Experience.jsx";
 import Education from "./components/Education.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
+import Preloader from "./components/Preloader.jsx";
 
 export default function App() {
   return (
     <div className="relative min-h-screen">
+      <Preloader />
+
       <a href="#main" aria-label="Skip to main content" className="skip-link">
         Skip to content
       </a>
