@@ -52,18 +52,21 @@ function ProjectLink({ href, label, projectName, icon, variant = "secondary" }) 
 }
 
 function ProjectThumbnail({ project }) {
+  const hasImage = Boolean(project.image);
+
   return (
     <div className="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-slate-950/70">
       <div className="relative aspect-[16/9] w-full">
-        {project.image ? (
+        {hasImage ? (
           <img
             src={project.image}
             alt={`${project.name} preview`}
             loading="lazy"
-            className="h-full w-full object-cover"
+            decoding="async"
+            className="h-full w-full rounded-xl object-cover object-center"
           />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/60 p-4 sm:p-5">
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/60">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-60"
@@ -81,21 +84,25 @@ function ProjectThumbnail({ project }) {
               aria-hidden="true"
               className="pointer-events-none absolute bottom-0 left-0 h-24 w-24 rounded-full bg-emerald-400/10 blur-2xl"
             />
-            <div className="relative flex h-full items-start justify-between gap-3">
-              <span className="inline-flex rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-cyan-200">
-                {project.category || "Featured Project"}
-              </span>
-              <span
-                aria-hidden="true"
-                className="mt-1 h-2 w-2 rounded-full bg-emerald-400/80 shadow-[0_0_10px_rgba(52,211,153,0.75)]"
-              />
-            </div>
           </div>
         )}
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"
         />
+
+        <div className="pointer-events-none absolute inset-0 flex items-start justify-between gap-3 p-4 sm:p-5">
+          <span className="inline-flex rounded-lg border border-cyan-400/25 bg-slate-950/60 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-cyan-200 shadow-sm backdrop-blur-md">
+            {project.category || "Featured Project"}
+          </span>
+          {!hasImage && (
+            <span
+              aria-hidden="true"
+              className="mt-1 h-2 w-2 rounded-full bg-emerald-400/80 shadow-[0_0_10px_rgba(52,211,153,0.75)]"
+            />
+          )}
+        </div>
       </div>
     </div>
   );

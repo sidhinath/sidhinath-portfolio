@@ -4,6 +4,7 @@ const projectsData = [
     id: 1,
     name: "TrustBreak AI",
     period: "March 2026 – June 2026",
+    image: "/trustbreak-image.png",
     description:
       "Detects scams across messages, links, QR codes, and calls. Gives a clear threat score with simple safety advice.",
     technologies: ["React", "Node.js", "Groq", "Gemini", "Supabase"],
@@ -19,6 +20,7 @@ const projectsData = [
     id: 2,
     name: "MacroMatch",
     period: "September 2026 – November 2026",
+    image: "/macromatch-preview.png",
     description:
       "Finds the closest local food substitutes in another city. Matches nutrition while respecting diet rules and allergens.",
     technologies: ["Python", "FastAPI", "Streamlit", "Pandas", "NumPy", "Claude API"],
@@ -34,6 +36,7 @@ const projectsData = [
     id: 3,
     name: "Weather Forecast – Real-Time Climate & Air Quality Dashboard",
     period: "December 2026",
+    image: "/weather-preview.png",
     description:
       "Shows real-time weather and air quality for any city. Includes voice search, forecasts, and easy city comparison.",
     technologies: ["React", "Vite", "Material UI", "Open-Meteo API", "Web Speech API"],
