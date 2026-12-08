@@ -112,7 +112,7 @@ npm run preview
 sidhi-portfolio/
 ├── public/
 │   ├── favicon.svg
-│   ├── profile.jpg.jpeg
+│   ├── profile3.jpeg
 │   └── Sidhinath_Kumar_Resume.pdf
 ├── src/
 │   ├── components/
