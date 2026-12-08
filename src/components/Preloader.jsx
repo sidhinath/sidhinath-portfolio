@@ -45,6 +45,7 @@ export default function Preloader({ onUnlockComplete }) {
 
   const timersRef = useRef([]);
   const hasCompletedRef = useRef(false);
+  const handleUnlockRef = useRef(() => {});
 
   const clearTimers = () => {
     timersRef.current.forEach((t) => window.clearTimeout(t));
@@ -116,6 +117,25 @@ export default function Preloader({ onUnlockComplete }) {
       }, 1200)
     );
   };
+
+  // Keep a stable ref so the global key listener always calls the latest handler.
+  handleUnlockRef.current = handleUnlock;
+
+  // Allow Enter/Space to unlock globally while the gate is active (no manual focus needed).
+  useEffect(() => {
+    if (phase !== "locked") return undefined;
+
+    const handleGlobalKeyDown = (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      handleUnlockRef.current();
+    };
+
+    window.addEventListener("keydown", handleGlobalKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleGlobalKeyDown);
+    };
+  }, [phase]);
 
   const handleKeyDown = (event) => {
     if (event.key === "Enter" || event.key === " ") {
