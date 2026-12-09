@@ -91,18 +91,6 @@ function ProjectThumbnail({ project }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"
         />
-
-        <div className="pointer-events-none absolute inset-0 flex items-start justify-between gap-3 p-4 sm:p-5">
-          <span className="inline-flex rounded-lg border border-cyan-400/25 bg-slate-950/60 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-cyan-200 shadow-sm backdrop-blur-md">
-            {project.category || "Featured Project"}
-          </span>
-          {!hasImage && (
-            <span
-              aria-hidden="true"
-              className="mt-1 h-2 w-2 rounded-full bg-emerald-400/80 shadow-[0_0_10px_rgba(52,211,153,0.75)]"
-            />
-          )}
-        </div>
       </div>
     </div>
   );
@@ -140,12 +128,14 @@ export default function Projects() {
       id="projects"
       ref={sectionRef}
       aria-labelledby="projects-title"
-      className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] py-20 sm:py-24 lg:py-28"
+      className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-24 lg:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-12 h-72 w-72 rounded-full bg-cyan-500/[0.07] blur-3xl sm:h-96 sm:w-96"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute right-0 top-12 h-72 w-72 rounded-full bg-cyan-500/[0.07] blur-3xl sm:h-96 sm:w-96" />
+      </div>
 
       <div className="section-shell relative">
         <div className="max-w-2xl">
@@ -156,7 +146,7 @@ export default function Projects() {
 
           <h2
             id="projects-title"
-            className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]"
+            className="mt-5 pb-1 font-display text-3xl font-bold leading-[1.3] tracking-tight text-white sm:text-4xl sm:leading-tight lg:text-[2.75rem]"
           >
             Selected projects.
           </h2>
