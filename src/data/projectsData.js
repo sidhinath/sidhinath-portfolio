@@ -22,8 +22,8 @@ const projectsData = [
     period: "September 2026 – November 2026",
     image: "/macromatch-preview.png",
     description:
-      "Finds the closest local food substitutes in another city. Matches nutrition while respecting diet rules and allergens.",
-    technologies: ["Python", "FastAPI", "Streamlit", "Pandas", "NumPy", "Claude API"],
+      "Real-time nutrition search across Open Food Facts and USDA APIs, with live city store availability. Uses 48-hour Supabase hybrid caching and deterministic weighted Euclidean macro matching, and is validated by 14 automated Pytest suites.",
+    technologies: ["Python", "FastAPI", "Streamlit", "Supabase", "Pandas/NumPy", "Pytest"],
     features: [
       "Ranks the top 3 closest local food substitutes instantly.",
       "Filters matches by diet preferences and allergens.",
