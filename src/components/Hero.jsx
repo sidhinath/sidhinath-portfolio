@@ -1,5 +1,4 @@
 import { contactData } from "../data/contactData.js";
-import { isExternalLink, resolveHref } from "../utils/placeholders.js";
 import { DownloadIcon, ExternalLinkIcon, GithubIcon, LinkedinIcon } from "./Icons.jsx";
 
 function ArrowUpRightIcon() {
@@ -21,9 +20,6 @@ function ArrowUpRightIcon() {
 }
 
 export default function Hero({ isReady = true }) {
-  const linkedinHref = resolveHref(contactData.linkedinUrl, "#contact");
-  const linkedinExternal = isExternalLink(linkedinHref);
-
   const reveal = (delayMs, extra = "") =>
     `${extra} transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
       isReady ? "translate-y-0 opacity-100 blur-0" : "translate-y-6 opacity-0 blur-[2px]"
@@ -140,9 +136,10 @@ export default function Hero({ isReady = true }) {
               <GithubIcon />
             </a>
             <a
-              href={linkedinHref}
-              aria-label="LinkedIn profile"
-              {...(linkedinExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              href={contactData.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile (opens in a new tab)"
               className="grid h-12 w-12 place-items-center rounded-xl border border-slate-700 bg-white/[0.03] text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:bg-cyan-400/[0.06] hover:text-cyan-300"
             >
               <LinkedinIcon />

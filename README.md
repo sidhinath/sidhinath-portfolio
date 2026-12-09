@@ -154,7 +154,7 @@ The contact form submits to Web3Forms using the access key defined in `src/compo
   <a href="https://github.com">
     <img src="https://img.shields.io/badge/GitHub-0F172A?style=flat-square&logo=github&logoColor=FFFFFF" alt="GitHub" />
   </a>
-  <a href="https://linkedin.com">
+  <a href="https://www.linkedin.com/in/sidhinath-kumar-3617812a8/" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/LinkedIn-0F172A?style=flat-square&logo=linkedin&logoColor=0A66C2" alt="LinkedIn" />
   </a>
 </p>
@@ -162,7 +162,7 @@ The contact form submits to Web3Forms using the access key defined in `src/compo
 - **Live Portfolio:** [https://sidhinath-portfolio.vercel.app](https://sidhinath-portfolio.vercel.app)
 - **Email:** [kumarsidhinath123@gmail.com](mailto:kumarsidhinath123@gmail.com)
 - **GitHub:** [https://github.com](https://github.com)
-- **LinkedIn:** [https://linkedin.com](https://linkedin.com)
+- **LinkedIn:** [linkedin.com/in/sidhinath-kumar-3617812a8](https://www.linkedin.com/in/sidhinath-kumar-3617812a8/)
 
 ---
 

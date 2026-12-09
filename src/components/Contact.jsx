@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { contactData } from "../data/contactData.js";
-import { isExternalLink, resolveHref } from "../utils/placeholders.js";
 import {
   CheckIcon,
   CopyIcon,
@@ -134,9 +133,9 @@ export default function Contact() {
   };
 
   const githubDisplay = contactData.githubUrl.replace(/^https?:\/\//i, "");
-  const linkedinHref = resolveHref(contactData.linkedinUrl, "#contact");
-  const linkedinExternal = isExternalLink(linkedinHref);
-  const linkedinDisplay = contactData.linkedinUrl;
+  const linkedinDisplay = contactData.linkedinUrl
+    .replace(/^https?:\/\/(www\.)?/i, "")
+    .replace(/\/$/, "");
 
   return (
     <section
@@ -244,13 +243,10 @@ export default function Contact() {
               </a>
 
               <a
-                href={linkedinHref}
-                aria-label={
-                  linkedinExternal
-                    ? "LinkedIn profile (opens in a new tab)"
-                    : "LinkedIn profile"
-                }
-                {...(linkedinExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                href={contactData.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`LinkedIn profile — ${linkedinDisplay} (opens in a new tab)`}
                 className="group flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-white/[0.05]"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
